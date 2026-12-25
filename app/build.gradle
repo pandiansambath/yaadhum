@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.yaadhum.app'
+    compileSdk 34
+    defaultConfig { applicationId 'com.yaadhum.app'; minSdk 26; targetSdk 34; versionCode 2; versionName '0.2' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    // Same key as build.sh, so either build can update the other on the phone.
+    signingConfigs { debug { storeFile file('../yaadhum.keystore'); storePassword 'android'; keyAlias 'yaadhum'; keyPassword 'android' } }
+}

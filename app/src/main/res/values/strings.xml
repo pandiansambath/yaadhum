@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">யாதும்</string>
+    <color name="oxide">#1F8F86</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/oxide</item>
+        <item name="android:navigationBarColor">#101C18</item>
+        <item name="android:windowBackground">@color/oxide</item>
+    </style>
+</resources>

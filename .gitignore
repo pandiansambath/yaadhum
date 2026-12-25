@@ -1,0 +1,14 @@
+out/
+infra/.terraform/
+infra/build/
+infra/*.tfstate*
+infra/terraform.tfvars
+infra/tfplan
+yaadhum.keystore
+*.keystore
+release/*.apk
+__pycache__/
+.pytest_cache/
+.gradle/
+build/
+local.properties

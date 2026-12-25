@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Yaadhum family page</title>
+<style>*{box-sizing:border-box;margin:0}body{font:17px/1.5 'Noto Sans Tamil',system-ui,sans-serif;color:#15241f;background:#eff5f1}main{max-width:760px;margin:auto;padding:26px 20px 60px}h1{font-size:30px;line-height:1.25}h2{font-size:21px;margin-top:34px}p{margin-top:8px}.soft{color:#4b5f57}form{margin-top:22px}label{display:block;font-weight:600}input{display:block;width:100%;max-width:420px;margin-top:6px;padding:13px;border:1.5px solid #8ba197;border-radius:9px;font:inherit;background:#fff}button{margin-top:14px;background:#0d6456;color:#fff;font:inherit;font-weight:700;border:0;border-radius:24px;padding:12px 22px;cursor:pointer}:focus-visible{outline:3px solid #f5b51e;outline-offset:2px}.row{display:grid;grid-template-columns:150px 1fr 74px;gap:12px;align-items:center;margin-top:9px}.bar{height:15px;border-radius:0 8px 8px 0;background:#1f8f86;min-width:3px}.row span:last-child{text-align:right;color:#4b5f57}article{border-bottom:1px solid #cad7d0;padding:16px 0}article b{display:block;font-size:19px;line-height:1.35}article small{color:#4b5f57;font-size:15px}article p{white-space:pre-line}ul{list-style:none;padding:0}li{padding:10px 0;border-bottom:1px solid #cad7d0}#err{color:#7c2219;font-weight:600}@media(max-width:480px){.row{grid-template-columns:112px 1fr 62px;gap:9px;font-size:16px}}</style></head>
+<body><main><h1>What he’s exploring</h1><p class="soft">It’s not the mobile, it’s the content we see. He can see in the app that this page exists.</p>
+<form id="f"><label>Family code<input id="c" type="password" autocomplete="current-password"></label><button>Open</button><p id="err" role="alert"></p></form><div id="out"></div></main>
+<script>
+const names={science:'Science',space:'Space',tech:'Technology',ai:'AI',animals:'Animals',history:'History',earth:'Earth',body:'Human body',making:'Engineering',world:'Countries',money:'Money',thinking:'Thinking'};
+const $=i=>document.getElementById(i),el=(t,s,c)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;if(c)e.className=c;return e};
+const day=k=>new Date(k).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),mins=s=>s<60?'< 1 min':Math.round(s/60)+' min';
+$('f').onsubmit=async e=>{e.preventDefault();$('err').textContent='';let r;
+ try{r=await fetch('/v1/state',{headers:{'x-yaadhum-code':$('c').value.trim()}})}catch(x){$('err').textContent='No connection. Try again.';return}
+ if(r.status===403){$('err').textContent='That code didn’t match. It’s the family code deploy.sh printed.';return}
+ const s=await r.json(),o=$('out');$('f').hidden=true;o.replaceChildren();
+ if(!s.at){o.append(el('p','Nothing yet. This fills up once the app is connected and he watches something.'));return}
+ o.append(el('p','Last update: '+new Date(s.at).toLocaleString('en-IN'),'soft'));
+ o.append(el('h2','Time in each collection'));const t=Object.entries(s.seen||{}).filter(x=>names[x[0]]).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...t.map(x=>x[1]));
+ t.forEach(([k,v])=>{const d=el('div','','row'),b=el('div','','bar');b.style.width=v/max*100+'%';const w=el('div');w.append(b);d.append(el('span',names[k]),w,el('span',mins(v)));o.append(d)});
+ const none=Object.keys(names).filter(k=>!(s.seen||{})[k]);if(none.length)o.append(el('p','Not opened yet: '+none.map(k=>names[k]).join(', ')+'.','soft'));
+ o.append(el('h2','Questions he asked'));(s.asked||[]).forEach(q=>{const a=el('article');a.append(el('b',q.q),el('small',day(q.k)+', '+(q.title||'')),el('p',q.a));o.append(a)});if(!(s.asked||[]).length)o.append(el('p','None yet.'));
+ o.append(el('h2','Recently watched'));const u=el('ul');Object.values(s.hist||{}).sort((a,b)=>b.at-a.at).slice(0,40).forEach(h=>{const l=el('li',h.title);l.append(el('br'),el('small',day(h.at)+', '+mins(h.s)+(h.done?', finished':''),'soft'));u.append(l)});o.append(u)};
+</script></body></html>
